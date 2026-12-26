@@ -252,7 +252,7 @@ const structuredDataHashes = [
       if (label) label.textContent = config.label + (config.kind === 'download' && platform === 'windows' ? ` ${locale === 'ru' ? 'для' : 'for'} Windows` : '');
       if (action) {
         action.href = config.kind === 'command' ? '#' : config.href;
-        action.toggleAttribute('download', config.kind === 'download');
+        action.toggleAttribute('download', config.kind === 'download' && platform !== 'ios');
         action.dataset.kind = config.kind;
       }
       // Android and iPhone guides are manual already; desktops get the no-installer page.

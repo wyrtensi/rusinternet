@@ -75,7 +75,7 @@ export function getInstallAction(
   // Runs inside a subshell so a failed check can `exit` without closing the
   // user's terminal, the EXIT trap and temp vars stay contained, and both
   // failure paths print an explicit reason instead of silently doing nothing.
-  const command = `(tmp="$(mktemp)" && trap 'rm -f "$tmp"' EXIT; curl -fsSL --proto '=https' --proto-redir '=https' '${url}' -o "$tmp" || { echo '${messages.download}' >&2; exit 1; }; expected_sha256='${hash}'; actual_sha256="$(${digestCommand})"; if [ "$actual_sha256" = "$expected_sha256" ]; then bash "$tmp"; else echo '${messages.mismatch}' >&2; exit 1; fi)`;
+  const command = `(tmp="$(mktemp)" && trap 'rm -f "$tmp"' EXIT; curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --retry-delay 1 '${url}' -o "$tmp" || { echo '${messages.download}' >&2; exit 1; }; expected_sha256='${hash}'; actual_sha256="$(${digestCommand})"; if [ "$actual_sha256" = "$expected_sha256" ]; then bash "$tmp"; else echo '${messages.mismatch}' >&2; exit 1; fi)`;
 
   return { kind: 'command', label: labels.command, command };
 }

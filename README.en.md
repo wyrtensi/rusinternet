@@ -60,9 +60,9 @@ The root certificates are valid for a **long time** (until 2032 and 2040).
 
 ## Installer compatibility
 
-- **Windows** — Windows 8.1/10/11 (x86/x64/ARM64); Windows 7 only with the updates that enable TLS 1.2 for .NET (otherwise the download from the site will fail). The download goes through `WebClient` with TLS 1.2 forced, the privilege check uses `net session`/`fltMC`, and the elevation works even with spaces and parentheses in the file path.
-- **Linux** — works on most distributions (Debian/Ubuntu, Fedora/RHEL, Arch, openSUSE and derivatives): the store is chosen by the actual anchors directory; DER→PEM conversion does not depend on `openssl` (it uses `base64`, which busybox also has); optional addition to the Chromium NSS store. Firefox uses its own store, so a manual import is needed.
-- **macOS** — Intel and Apple Silicon; the RSA chain is always installed, GOST is skipped without aborting.
+- **Windows** — Windows 7/8.1/10/11 (x86/x64/ARM64): all five certificates are embedded directly in the `.cmd` script as base64 and verified by SHA-256 locally (no network requests during installation; works on Windows 7 without TLS 1.2 updates too). Privilege checks use `net session`/`fltMC`, and elevation works even with spaces and parentheses in the file path.
+- **Linux** — works on most distributions (Debian/Ubuntu, Fedora/RHEL, Arch, openSUSE and derivatives): certificates are embedded in the `.sh` script (no `curl` or extra downloads during install); the store is chosen by the actual anchors directory; DER→PEM conversion does not depend on `openssl` (it uses `base64`, which busybox also has); optional addition to the Chromium NSS store. Firefox uses its own store, so a manual import is needed.
+- **macOS** — Intel and Apple Silicon; certificates are embedded in the `.sh` script, the RSA chain is always installed, GOST is skipped without aborting.
 - **iOS/iPadOS** — a profile with five certificates, plus turning on full trust in Settings.
 - **Android** — an honest manual guide with paths for stock Android/Pixel, Samsung (One UI) and Xiaomi (HyperOS/MIUI). A separate app would **not** make the installation easier: without root no app can add a system CA, and an unsigned APK triggers more security warnings than a manual installation does.
 
